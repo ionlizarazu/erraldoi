@@ -43,6 +43,16 @@ function App() {
               <NavLink to="/erraldoiak" className={navLinkClass}>Erraldoiak</NavLink>
               <NavLink to="/mapa" className={navLinkClass}>Mapa</NavLink>
               <NavLink to="/jolasa" className={navLinkClass}>Jolasa</NavLink>
+              <a 
+                href="https://donate.stripe.com/eVq4gs9pbcrcakz6Qt7Re00?locale=es" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:text-amber-600 transition-colors no-underline flex items-center gap-1.5 ml-2 group"
+                title="Egin dohaintza"
+              >
+                <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform font-variation-icon-fill">favorite</span>
+                <span className="font-headline tracking-tight font-bold text-sm">Egin dohaintza</span>
+              </a>
             </div>
 
             {/* Mobile Toggle */}
@@ -70,6 +80,16 @@ function App() {
               <NavLink to="/erraldoiak" onClick={closeMenu} className={mobileNavLinkClass}>Erraldoiak</NavLink>
               <NavLink to="/mapa" onClick={closeMenu} className={mobileNavLinkClass}>Mapa</NavLink>
               <NavLink to="/jolasa" onClick={closeMenu} className={mobileNavLinkClass}>Jolasa</NavLink>
+              <a 
+                href="https://donate.stripe.com/eVq4gs9pbcrcakz6Qt7Re00?locale=es" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="text-xl font-headline font-black tracking-tight no-underline py-4 w-full text-center text-primary hover:text-amber-600 flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-[24px]">favorite</span>
+                Egin dohaintza
+              </a>
               
               <div className="mt-auto pb-12 text-slate-400 text-xs uppercase tracking-widest font-bold">
                 Euskal Folklorearen Artxiboa

@@ -8,34 +8,45 @@ export default function Footer() {
           </span>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-primary font-headline font-bold text-xs uppercase tracking-widest">
+        <div className="flex flex-wrap justify-center gap-x-8 gap-y-4 font-headline font-bold text-xs uppercase tracking-widest">
           <a
-            href="https://eu.wikipedia.org"
+            href="https://donate.stripe.com/eVq4gs9pbcrcakz6Qt7Re00?locale=es"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-amber-600 transition-colors no-underline flex items-center gap-2"
+            className="text-primary hover:text-amber-600 transition-colors no-underline flex items-center gap-2"
           >
-            <img src="https://eu.wikipedia.org/static/favicon/wikipedia.ico" alt="" className="w-4 h-4 opacity-70" />
-            Wikipedia
+            <span className="material-symbols-outlined text-[18px]">favorite</span>
+            Egin dohaintza
           </a>
-          <a
-            href="https://www.wikidata.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber-600 transition-colors no-underline flex items-center gap-2"
-          >
-            <img src="https://www.wikidata.org/static/favicon/wikidata.ico" alt="" className="w-4 h-4 opacity-70" />
-            Wikidata
-          </a>
-          <a
-            href="https://commons.wikimedia.org"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-amber-600 transition-colors no-underline flex items-center gap-2"
-          >
-            <img src="https://commons.wikimedia.org/static/favicon/commons.ico" alt="" className="w-4 h-4 opacity-70" />
-            Wikimedia Commons
-          </a>
+          <div className="flex flex-wrap justify-center gap-8 text-slate-400">
+            <a
+              href="https://eu.wikipedia.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-600 transition-colors no-underline flex items-center gap-2"
+            >
+              <img src="https://eu.wikipedia.org/static/favicon/wikipedia.ico" alt="" className="w-4 h-4 opacity-70" />
+              Wikipedia
+            </a>
+            <a
+              href="https://www.wikidata.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-600 transition-colors no-underline flex items-center gap-2"
+            >
+              <img src="https://www.wikidata.org/static/favicon/wikidata.ico" alt="" className="w-4 h-4 opacity-70" />
+              Wikidata
+            </a>
+            <a
+              href="https://commons.wikimedia.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-600 transition-colors no-underline flex items-center gap-2"
+            >
+              <img src="https://commons.wikimedia.org/static/favicon/commons.ico" alt="" className="w-4 h-4 opacity-70" />
+              Wikimedia Commons
+            </a>
+          </div>
         </div>
 
       </div>
