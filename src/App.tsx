@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { HashRouter as Router, Routes, Route, Navigate, NavLink, Link } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { HashRouter as Router, Routes, Route, Navigate, NavLink, Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import KonpartsakList from './pages/KonpartsakList'
 import ErraldoiakList from './pages/ErraldoiakList'
@@ -9,6 +9,28 @@ import Mapa from './pages/Mapa'
 import Jolasa from './pages/Jolasa'
 import Footer from './components/Footer'
 import './App.css'
+
+// Deklaratu window-rako interfazea TypeScript-en errorerik ez izateko
+declare global {
+  interface Window {
+    dataLayer: any[];
+  }
+}
+
+function PageTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    // Bidali orrialde-bisita GTM-ra HashRouter-en aldaketa bakoitzean
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'page_view',
+      page_path: window.location.hash.replace('#', '') || '/'
+    });
+  }, [location]);
+
+  return null;
+}
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,6 +51,7 @@ function App() {
 
   return (
     <Router>
+      <PageTracker />
       <div className="min-h-screen flex flex-col bg-background text-on-surface">
         {/* TopNavBar */}
         <nav className="fixed top-0 left-0 w-full z-[1000] bg-white/80 backdrop-blur-xl border-b border-surface-container-highest">
