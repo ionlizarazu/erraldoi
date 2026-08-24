@@ -160,7 +160,7 @@ export default function ErraldoiakList() {
                 to={`/erraldoi/${e.id}`}
                 className="group bg-surface-container-lowest overflow-hidden transition-all duration-500 no-underline border border-transparent hover:border-surface-container-highest flex flex-col shadow-sm hover:shadow-md"
               >
-                <div className="aspect-[3/4] overflow-hidden bg-surface-variant relative">
+                <div className="aspect-[3/4] overflow-hidden rounded-sm bg-surface-variant relative">
                   {e.irudia ? (
                     <img
                       className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"

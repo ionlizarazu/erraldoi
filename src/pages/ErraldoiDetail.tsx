@@ -143,12 +143,12 @@ export default function ErraldoiDetail() {
         </nav>
 
         <div className="flex flex-col lg:flex-row gap-16 mb-24">
-          <div className="w-full lg:w-1/2">
+          <div>
             <div className="bg-surface-container-high rounded-sm relative shadow-2xl overflow-hidden group">
               {data.irudia ? (
-                <img 
-                  src={data.irudia} 
-                  alt={data.izena} 
+                <img
+                  src={data.irudia}
+                  alt={data.izena}
                   className="w-full h-auto block object-contain max-h-[80vh] mx-auto"
                 />
               ) : (
@@ -156,9 +156,9 @@ export default function ErraldoiDetail() {
                   <span className="material-symbols-outlined text-9xl opacity-20">person</span>
                   <div className="text-center">
                     <p className="text-sm font-bold uppercase tracking-[0.3em] mb-6">Irudirik gabe</p>
-                    <a 
-                      href={uploadUrl} 
-                      target="_blank" 
+                    <a
+                      href={uploadUrl}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-amber-600 transition-colors no-underline shadow-lg"
                     >
@@ -176,9 +176,9 @@ export default function ErraldoiDetail() {
             </div>
             {data.irudia && (
               <div className="mt-4 text-left">
-                <a 
-                  href={uploadUrl} 
-                  target="_blank" 
+                <a
+                  href={uploadUrl}
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="text-[10px] font-bold text-outline uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-1 no-underline"
                 >
@@ -233,7 +233,7 @@ export default function ErraldoiDetail() {
 
             {/* External Links */}
             <div className="flex flex-wrap gap-4 mb-12">
-              <a 
+              <a
                 href={`https://www.wikidata.org/wiki/${data.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -243,7 +243,7 @@ export default function ErraldoiDetail() {
                 Wikidata
               </a>
               {data.wikipediaUrl && (
-                <a 
+                <a
                   href={data.wikipediaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -271,17 +271,17 @@ export default function ErraldoiDetail() {
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
               {konpartsaKideak.map((kidea) => (
-                <Link 
-                  key={kidea.id} 
+                <Link
+                  key={kidea.id}
                   to={`/erraldoi/${kidea.id}`}
-                  className="group flex flex-col no-underline transition-transform hover:-translate-y-2"
+                className="group bg-surface-container-lowest overflow-hidden transition-all duration-500 no-underline border border-transparent hover:border-surface-container-highest flex flex-col shadow-sm hover:shadow-md"
                 >
-                  <div className="aspect-[2/3] bg-surface-container-high rounded-sm overflow-hidden mb-4 shadow-md">
+                  <div className="aspect-[3/4] rounded-sm overflow-hidden bg-surface-variant relative">
                     {kidea.irudia ? (
-                      <img 
-                        src={kidea.irudia} 
-                        alt={kidea.izena} 
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      <img
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        src={kidea.irudia}
+                        alt={kidea.izena}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-outline-variant">
@@ -289,9 +289,11 @@ export default function ErraldoiDetail() {
                       </div>
                     )}
                   </div>
-                  <h4 className="font-headline text-sm font-bold text-on-surface group-hover:text-primary transition-colors text-center line-clamp-2">
-                    {kidea.izena}
-                  </h4>
+                  <div className="p-3 text-left flex flex-col flex-grow">
+                    <h3 className="font-headline text-2xl font-bold text-primary mb-1 group-hover:text-amber-600 transition-colors line-clamp-1">
+                      {kidea.izena}
+                    </h3>
+                  </div>
                 </Link>
               ))}
             </div>
