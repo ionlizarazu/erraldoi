@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-type TitleVariant = "page" | "hero" | "compact";
+export type TitleVariant = "page" | "hero" | "compact";
 
 interface PageTitleProps extends HTMLAttributes<HTMLHeadingElement> {
   children: ReactNode;

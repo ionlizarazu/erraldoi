@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import PageTitle from "../components/PageTitle";
+import PageHeader from "../components/PageHeader";
 
 interface Erraldoia {
   id: string;
@@ -109,24 +109,18 @@ export default function ErraldoiakList() {
     <div className="bg-background text-on-surface font-body selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
       <main className="pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
         {/* Header Section (Matching KonpartsakList style) */}
-        <header className="mb-20 ml-[5%] pt-12 text-left">
-          <PageTitle accent className="mb-6">
-            Erraldoi<br />zerrenda
-          </PageTitle>
-
-          <p className="text-on-surface-variant text-lg leading-relaxed font-light italic mb-2">
-            Ezagutu gure erraldoiak.
-          </p>
-          <p className="text-outline text-xs uppercase tracking-widest font-bold mb-8">
-            Informazio guztia Wikipedia, Wikidata eta Wikimedia Commons
-            proiektuetatik dator.
-          </p>
+        <PageHeader
+          title="Erraldoi zerrenda"
+          subtitle="Ezagutu gure erraldoiak."
+          meta="Informazio guztia Wikipedia, Wikidata eta Wikimedia Commons proiektuetatik dator."
+          className="mb-20 ml-[5%] pt-12"
+        >
           {searchTerm && (
             <p className="text-primary font-label text-sm uppercase tracking-widest animate-pulse">
               "{searchTerm}" bilatzen...
             </p>
           )}
-        </header>
+        </PageHeader>
 
         {/* Search & Filter Bar */}
         <div className="mb-12 flex flex-col md:flex-row justify-between items-center gap-6">

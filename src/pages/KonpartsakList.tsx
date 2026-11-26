@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import PageTitle from "../components/PageTitle";
+import PageHeader from "../components/PageHeader";
 
 interface Konpartsa {
   id: string;
@@ -100,22 +100,18 @@ export default function KonpartsakList() {
   return (
     <div className="bg-background text-on-surface font-body selection:bg-tertiary-fixed-dim selection:text-on-tertiary-fixed">
       <main className="pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
-        <header className="mb-20 ml-[5%] pt-12 text-left">
-          <PageTitle accent className="mb-6">
-            Konpartsa<br />zerrenda
-          </PageTitle>
-          <p className="text-on-surface-variant text-lg leading-relaxed font-light italic mb-2">
-            Ezagutu gure konpartsak.
-          </p>
-          <p className="text-outline text-xs uppercase tracking-widest font-bold mb-8">
-            Informazio guztia Wikipedia, Wikidata eta Wikimedia Commons proiektuetatik dator.
-          </p>
+        <PageHeader
+          title="Konpartsa zerrenda"
+          subtitle="Ezagutu gure konpartsak."
+          meta="Informazio guztia Wikipedia, Wikidata eta Wikimedia Commons proiektuetatik dator."
+          className="mb-20 ml-[5%] pt-12"
+        >
           {searchTerm && (
             <p className="text-on-surface-variant font-label text-sm uppercase tracking-widest animate-pulse">
-               "{searchTerm}" bilatzen...
+              "{searchTerm}" bilatzen...
             </p>
           )}
-        </header>
+        </PageHeader>
 
         <div className="mb-16 bg-surface-container-low p-8 rounded-lg flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="relative w-full md:w-96 text-left">

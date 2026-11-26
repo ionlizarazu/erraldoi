@@ -191,11 +191,11 @@ export default function Jolasa() {
     }
   };
 
-  if (loading) return <div className="flex justify-center p-20"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div></div>;
+  if (loading) return <div className="flex justify-center p-20"><h1 className="sr-only">Erraldoi jolasa</h1><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div></div>;
   if (gameOver) return (
     <div className="max-w-2xl mx-auto py-20 text-center flex flex-col items-center gap-8 px-6">
       <PageTitle variant="compact" align="center">
-        Jokoa<br />Amaitu da
+        Jokoa Amaitu da
       </PageTitle>
       <div className="flex flex-col items-center">
         <span className="text-xs font-bold uppercase tracking-[0.3em] text-outline mb-2">Zure puntuazioa</span>
@@ -230,6 +230,7 @@ export default function Jolasa() {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-4 sm:py-12 flex flex-col items-center min-h-[calc(100vh-80px)] sm:min-h-[80vh] overflow-hidden relative justify-center">
+      <h1 className="sr-only">Erraldoi jolasa</h1>
       <div className="w-full flex justify-between items-center mb-4 sm:mb-8">
         <div className="text-left">
           <p className="text-[10px] font-bold uppercase tracking-widest text-outline">Puntuazioa</p>

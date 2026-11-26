@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import PageTitle from "../components/PageTitle";
+import PageHeader from "../components/PageHeader";
 
 interface ErraldoiData {
   id: string;
@@ -144,7 +144,7 @@ export default function ErraldoiDetail() {
         </nav>
 
         <div className="flex flex-col lg:flex-row gap-16 mb-24">
-          <div>
+          <div className="min-w-0">
             <div className="bg-surface-container-high rounded-sm relative shadow-2xl overflow-hidden group">
               {data.irudia ? (
                 <img
@@ -190,11 +190,12 @@ export default function ErraldoiDetail() {
             )}
           </div>
 
-          <div className="w-full lg:w-1/2 flex flex-col text-left">
-            <header className="mb-12">
-              <PageTitle accent className="mb-8">
-                {data.izena}
-              </PageTitle>
+          <div className="w-full lg:w-1/2 min-w-0 flex flex-col text-left">
+            <PageHeader
+              title={data.izena}
+              className="mb-12"
+              titleClassName="mb-8"
+            >
               {data.deskribapena && (
                 <p className="text-xl md:text-2xl text-on-surface-variant font-light leading-relaxed italic border-l-4 border-surface-container-highest pl-6 mb-8">
                   {data.deskribapena}
@@ -206,7 +207,7 @@ export default function ErraldoiDetail() {
                   {data.konpartsaLabel}
                 </Link>
               )}
-            </header>
+            </PageHeader>
 
             <div className="grid grid-cols-2 gap-y-10 gap-x-8 mb-16 bg-surface-container-low p-10 rounded-lg border border-surface-container-high">
               <div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import PageTitle from "../components/PageTitle";
+import PageHeader from "../components/PageHeader";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -94,17 +94,12 @@ export default function Mapa() {
   return (
     <div className="bg-background min-h-screen font-body">
       <main className="pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto pt-12">
-        <header className="mb-12 text-left">
-          <PageTitle accent className="mb-6">
-            Ondarearen<br />Mapa
-          </PageTitle>
-          <p className="text-on-surface-variant text-lg leading-relaxed font-light italic mb-2">
-            Euskal Herriko erraldoiak herriz herri kokatuta.
-          </p>
-          <p className="text-outline text-xs uppercase tracking-widest font-bold">
-            Klikatu herri batean bertako erraldoi guztiak ikusteko.
-          </p>
-        </header>
+        <PageHeader
+          title="Ondarearen Mapa"
+          subtitle="Euskal Herriko erraldoiak herriz herri kokatuta."
+          meta="Klikatu herri batean bertako erraldoi guztiak ikusteko."
+          className="mb-12"
+        />
 
         {loading ? (
           <div className="h-[600px] flex justify-center items-center bg-surface-container-low rounded-2xl">
