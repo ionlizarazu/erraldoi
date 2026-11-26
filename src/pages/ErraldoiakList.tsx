@@ -110,7 +110,7 @@ export default function ErraldoiakList() {
         {/* Header Section (Matching KonpartsakList style) */}
         <header className="mb-20 ml-[5%] pt-12 text-left">
           <h1 className="text-5xl sm:text-7xl md:text-8xl font-headline font-extrabold text-primary tracking-tighter leading-none mb-6 break-words">
-            Erraldoien<br />Zerrenda
+            Erraldoi<br />zerrenda
           </h1>
           <div className="h-1.5 w-24 bg-tertiary-fixed-dim rounded-full mb-6"></div>
 
@@ -182,10 +182,10 @@ export default function ErraldoiakList() {
                   </div>
                 </div>
                 <div className="p-6 text-left flex flex-col flex-grow">
-                  <h3 className="font-headline text-2xl font-bold text-primary mb-1 group-hover:text-amber-600 transition-colors line-clamp-1">
+                  <h3 className="font-headline text-2xl font-bold text-primary mb-1 group-hover:text-amber-600 transition-colors">
                     <Highlight text={e.izena} highlight={searchTerm} />
                   </h3>
-                  <p className="text-xs text-on-surface-variant font-medium uppercase tracking-wider mb-4 line-clamp-1 italic">
+                  <p className="text-xs text-on-surface-variant font-medium uppercase tracking-wider mb-4 italic">
                     <Highlight text={e.konpartsa} highlight={searchTerm} />
                   </p>
 

@@ -290,7 +290,7 @@ export default function ErraldoiDetail() {
                     )}
                   </div>
                   <div className="p-3 text-left flex flex-col flex-grow">
-                    <h3 className="font-headline text-2xl font-bold text-primary mb-1 group-hover:text-amber-600 transition-colors line-clamp-1">
+                    <h3 className="font-headline text-2xl font-bold text-primary mb-1 group-hover:text-amber-600 transition-colors">
                       {kidea.izena}
                     </h3>
                   </div>
