@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-export type TitleVariant = "page" | "hero" | "compact";
+export type TitleVariant = "page" | "hero" | "compact" | "section";
 
 interface PageTitleProps extends HTMLAttributes<HTMLHeadingElement> {
   children: ReactNode;
@@ -14,6 +14,7 @@ const variants: Record<TitleVariant, string> = {
   page: "text-display text-primary",
   hero: "text-display text-white",
   compact: "text-display-sm text-primary",
+  section: "text-3xl sm:text-4xl text-primary",
 };
 
 export default function PageTitle({

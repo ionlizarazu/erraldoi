@@ -22,6 +22,15 @@ interface ErraldoiKidea {
   irudia?: string;
 }
 
+interface WikidataBinding {
+  item: { value: string };
+  itemLabel: { value: string };
+  zerLabel?: { value: string };
+  altuera?: { value: string };
+  pisua?: { value: string };
+  irudia?: { value: string };
+}
+
 export default function KonpartsaDetail() {
   const { id } = useParams();
   const [data, setData] = useState<KonpartsaData | null>(null);
@@ -84,7 +93,7 @@ export default function KonpartsaDetail() {
           });
         }
 
-        const eKideak = eJson.results.bindings.map((k: any) => ({
+        const eKideak = eJson.results.bindings.map((k: WikidataBinding) => ({
           id: k.item.value.split('/').pop(),
           izena: k.itemLabel.value,
           zerLabel: k.zerLabel?.value,
@@ -119,27 +128,37 @@ export default function KonpartsaDetail() {
     );
 
   const uploadUrl = `https://commons.wikimedia.org/wiki/Special:UploadWizard?captionlang=eu&caption=${encodeURIComponent(data.izena)}&categories=Figures_of_giants&wikidataItem=${data.id}`;
+  const hasImage = Boolean(data.irudia);
 
   return (
     <div className="bg-background text-on-surface font-body selection:bg-tertiary-fixed-dim selection:text-tertiary">
       <main className="min-h-screen">
-        {/* High-Impact Hero Section */}
-        <section className="relative w-full h-[60vh] md:h-[75vh] overflow-hidden bg-primary-container">
-          {data.irudia ? (
-            <img
-              src={data.irudia}
-              alt={data.izena}
-              className="w-full h-full object-cover opacity-80 mix-blend-overlay"
-            />
-          ) : (
-            <div className="w-full h-full bg-primary opacity-40"></div>
+        {/* Hero Section: altuera osoa irudia badago, konpaktua bestela */}
+        <section
+          className={`relative flex items-end overflow-hidden ${
+            hasImage
+              ? "min-h-[60vh] bg-primary-container md:min-h-[75vh]"
+              : "bg-primary"
+          }`}
+        >
+          {hasImage && (
+            <>
+              <img
+                src={data.irudia}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover opacity-80 mix-blend-overlay"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent"></div>
+            </>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent"></div>
-          <div className="absolute bottom-0 left-0 w-full p-8 md:p-20 z-10 text-left">
+          <div
+            className={`relative z-10 w-full text-left ${
+              hasImage
+                ? "p-5 pb-16 sm:p-8 sm:pb-20 md:p-20"
+                : "px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-8 md:pb-16 md:pt-10"
+            }`}
+          >
             <div className="max-w-6xl mx-auto">
-              <span className="inline-block px-4 py-1 mb-4 rounded-full bg-tertiary-fixed-dim text-tertiary font-bold text-xs uppercase tracking-widest shadow-lg">
-                Konpartsa
-              </span>
               <PageTitle variant="hero" className="mb-6">
                 {data.izena}
               </PageTitle>
@@ -148,43 +167,41 @@ export default function KonpartsaDetail() {
         </section>
 
         {/* Information Section */}
-        <section className="relative z-20 -mt-12 px-6 pb-20">
+        <section className="relative z-20 -mt-6 px-4 pb-4 sm:px-6 md:-mt-12">
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-              <div className="md:col-span-4 bg-surface-container-lowest p-8 shadow-sm rounded-xl border-l-4 border-primary text-left">
-                <div className="flex flex-col space-y-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+              <div className="rounded-xl border-l-4 border-primary bg-surface-container-lowest p-5 text-left shadow-sm sm:p-6 lg:p-8">
+                <div className="flex flex-col gap-2">
                   <span className="font-label text-xs font-bold text-secondary uppercase tracking-widest">
                     Jatorria
                   </span>
-                  <div className="flex items-center space-x-3">
-                    <span className="material-symbols-outlined text-primary text-3xl">
+                  <div className="flex items-start gap-3">
+                    <span className="material-symbols-outlined shrink-0 text-3xl text-primary">
                       location_on
                     </span>
-                    <p className="font-headline font-bold text-2xl text-on-surface">
+                    <p className="min-w-0 break-words font-headline text-xl font-bold leading-tight text-on-surface sm:text-2xl">
                       {data.herriaLabel || 'Ezezaguna'}
                     </p>
                   </div>
                 </div>
               </div>
-              <div className="md:col-span-4 bg-surface-container-lowest p-8 shadow-sm rounded-xl border-l-4 border-tertiary-fixed-dim text-left">
-                <div className="flex flex-col space-y-2">
+              <div className="rounded-xl border-l-4 border-tertiary-fixed-dim bg-surface-container-lowest p-5 text-left shadow-sm sm:p-6 lg:p-8">
+                <div className="flex flex-col gap-2">
                   <span className="font-label text-xs font-bold text-secondary uppercase tracking-widest">
                     Sorrera urtea
                   </span>
-                  <div className="flex items-center space-x-3">
-                    <span className="material-symbols-outlined text-tertiary-fixed-dim text-3xl">
+                  <div className="flex items-start gap-3">
+                    <span className="material-symbols-outlined shrink-0 text-3xl text-tertiary-fixed-dim">
                       history_edu
                     </span>
-                    <p className="font-headline font-bold text-2xl text-on-surface">
+                    <p className="min-w-0 break-words font-headline text-xl font-bold leading-tight text-on-surface sm:text-2xl">
                       {data.urtea || '---'}
                     </p>
                   </div>
                 </div>
               </div>
-              <div className="col-span-4 p-8 text-left">
-                <p className="font-body text-on-surface-variant italic leading-relaxed mb-6"></p>
-
-                <div className="flex flex-wrap gap-3 mb-8">
+              <div className="flex flex-col justify-center gap-6 rounded-xl bg-surface-container-lowest p-5 text-left shadow-sm sm:col-span-2 sm:p-6 lg:col-span-1 lg:p-8">
+                <div className="flex flex-wrap gap-3">
                   <a
                     href={`https://www.wikidata.org/wiki/${data.id}`}
                     target="_blank"
@@ -232,17 +249,16 @@ export default function KonpartsaDetail() {
         </section>
 
         {/* Giants List Section */}
-        <section className="bg-surface-container-low py-24 px-6">
+        <section className="bg-surface-container-low px-4 py-8 sm:px-6 md:py-8">
           <div className="max-w-6xl mx-auto">
-            <header className="mb-16 text-left">
-              <h2 className="font-headline font-extrabold text-4xl text-primary mb-4">
+            <header className="mb-10 text-left md:mb-16">
+              <PageTitle as="h2" variant="section" accent className="mb-4">
                 Erraldoiak
-              </h2>
-              <div className="w-24 h-1.5 bg-tertiary-fixed-dim"></div>
+              </PageTitle>
             </header>
 
             {erraldoiak.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
                 {erraldoiak.map((e) => (
                   <Link
                     key={e.id}
@@ -266,12 +282,12 @@ export default function KonpartsaDetail() {
                           </span>
                         </div>
                       )}
-                      <div className="absolute bottom-4 right-4 bg-tertiary-fixed-dim text-on-tertiary-fixed px-3 py-1 rounded text-[10px] font-bold tracking-widest uppercase shadow-sm">
+                      <div className="absolute bottom-3 right-3 max-w-[calc(100%-1.5rem)] truncate rounded bg-tertiary-fixed-dim px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-on-tertiary-fixed shadow-sm sm:bottom-4 sm:right-4 sm:max-w-[calc(100%-2rem)]">
                         {e.herria}
                       </div>
                     </div>
-                    <div className="p-6 text-left flex flex-col flex-grow">
-                      <h3 className="font-headline text-2xl font-bold text-primary mb-1 group-hover:text-amber-600 transition-colors">
+                    <div className="p-4 text-left flex flex-col flex-grow sm:p-6">
+                      <h3 className="font-headline text-xl font-bold text-primary mb-1 break-words group-hover:text-amber-600 transition-colors sm:text-2xl">
                         {e.izena}
                       </h3>
 
@@ -298,7 +314,7 @@ export default function KonpartsaDetail() {
                 ))}
               </div>
             ) : (
-              <div className="py-20 text-center text-on-surface-variant italic">
+              <div className="py-16 text-center text-on-surface-variant italic md:py-20">
                 Ez da erraldoiik aurkitu konpartsa honetan.
               </div>
             )}
