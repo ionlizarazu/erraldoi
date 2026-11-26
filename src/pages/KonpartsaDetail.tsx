@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import PageTitle from '../components/PageTitle';
 
 interface KonpartsaData {
   id: string;
@@ -139,9 +140,9 @@ export default function KonpartsaDetail() {
               <span className="inline-block px-4 py-1 mb-4 rounded-full bg-tertiary-fixed-dim text-tertiary font-bold text-xs uppercase tracking-widest shadow-lg">
                 Konpartsa
               </span>
-              <h1 className="font-headline font-black text-5xl sm:text-7xl md:text-8xl text-white tracking-tighter leading-none mb-6 break-words">
+              <PageTitle variant="hero" className="mb-6">
                 {data.izena}
-              </h1>
+              </PageTitle>
             </div>
           </div>
         </section>

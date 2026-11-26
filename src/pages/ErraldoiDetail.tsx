@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import PageTitle from "../components/PageTitle";
 
 interface ErraldoiData {
   id: string;
@@ -191,10 +192,9 @@ export default function ErraldoiDetail() {
 
           <div className="w-full lg:w-1/2 flex flex-col text-left">
             <header className="mb-12">
-              <h1 className="font-headline text-5xl sm:text-6xl md:text-8xl font-extrabold text-primary mb-6 tracking-tighter leading-none break-words">
+              <PageTitle accent className="mb-8">
                 {data.izena}
-              </h1>
-              <div className="h-1.5 w-32 bg-tertiary-fixed-dim rounded-full mb-8"></div>
+              </PageTitle>
               {data.deskribapena && (
                 <p className="text-xl md:text-2xl text-on-surface-variant font-light leading-relaxed italic border-l-4 border-surface-container-highest pl-6 mb-8">
                   {data.deskribapena}

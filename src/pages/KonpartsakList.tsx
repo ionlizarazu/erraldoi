@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import PageTitle from "../components/PageTitle";
 
 interface Konpartsa {
   id: string;
@@ -45,13 +46,13 @@ export default function KonpartsakList() {
           ?item wdt:P31/wdt:P279* wd:Q130353547.
           ?item wdt:P131 ?herriaItem.
           ?herriaItem (wdt:P131/(wdt:P131*)/^wdt:P527) wd:Q47588.
-          
+
           # Irudia lortu: konpartsarena edo herriarena ordezko gisa
           OPTIONAL { ?item wdt:P18 ?kIrudia. }
           OPTIONAL { ?herriaItem wdt:P18 ?hIrudia. }
           BIND(COALESCE(?kIrudia, ?hIrudia) AS ?irudia)
-          
-          SERVICE wikibase:label { 
+
+          SERVICE wikibase:label {
             bd:serviceParam wikibase:language "[AUTO_LANGUAGE],eu,es,en".
             ?herriaItem rdfs:label ?herriaLabel.
             ?item rdfs:label ?itemLabel.
@@ -100,10 +101,9 @@ export default function KonpartsakList() {
     <div className="bg-background text-on-surface font-body selection:bg-tertiary-fixed-dim selection:text-on-tertiary-fixed">
       <main className="pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
         <header className="mb-20 ml-[5%] pt-12 text-left">
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-headline font-extrabold text-primary tracking-tighter leading-none mb-6 break-words">
-            Konpartsen<br />Zerrenda
-          </h1>
-          <div className="h-1.5 w-24 bg-tertiary-fixed-dim rounded-full mb-6"></div>
+          <PageTitle accent className="mb-6">
+            Konpartsa<br />zerrenda
+          </PageTitle>
           <p className="text-on-surface-variant text-lg leading-relaxed font-light italic mb-2">
             Ezagutu gure konpartsak.
           </p>

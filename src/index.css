@@ -59,6 +59,15 @@
   --font-headline: "Epilogue", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-label: "Inter", sans-serif;
+
+  /* Fluid display typography (breakpoint jauzirik gabe) */
+  --text-display: clamp(2.75rem, 5vw + 2rem, 6rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-display-sm: clamp(2rem, 3vw + 1.5rem, 3.75rem);
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.025em;
 }
 
 @layer base {
